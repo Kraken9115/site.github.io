@@ -1,0 +1,31 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Эмоции</title><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="brand"> <span style="color:#d99ab3">✿</span></div><nav><a href="index.html" class="">Обо мне</a><a href="mind.html" class="">Психология</a><a href="emotions.html" class="active">Эмоции</a></nav></header>
+<main><div class="toolbar"><button id="editBtn">Редактировать страницу</button><button id="saveBtn" class="secondary" hidden>Сохранить</button><button id="resetBtn" class="secondary" hidden>Сбросить</button></div><p class="edit-note"></p>
+
+<section class="hero"><div class="eyebrow" data-edit>Страница 03 · эмоции</div><h1 data-edit>Эмоции и эмоциональный интеллект</h1>
+<p class="lead" data-edit>Эмоции — естественная часть нашей жизни. Они сообщают о потребностях, помогают оценивать события и влияют на решения. Эмоциональный интеллект связан с умением замечать чувства, понимать их причины и выбирать подходящую реакцию.</p></section>
+<h2 class="section-title" data-edit>Как мы переживаем эмоции</h2>
+<div class="grid">
+<article class="card photo-card"><img class="photo" src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1000&q=85" alt="Спокойный пейзаж"><h3 data-edit>Радость и спокойствие</h3><p data-edit>Положительные переживания могут поддерживать интерес к жизни, помогать восстанавливать силы и укреплять отношения с окружающими.</p></article>
+<article class="card photo-card"><img class="photo" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85" alt="Человек на природе"><h3 data-edit>Стресс и тревога</h3><p data-edit>Тревога может предупреждать о возможной опасности. Если напряжение становится сильным, полезно сделать паузу, восстановить дыхание и обратиться за поддержкой.</p></article>
+<article class="card photo-card"><img class="photo" src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=1000&q=85" alt="Тёплый свет и уют"><h3 data-edit>Саморегуляция</h3><p data-edit>Саморегуляция — это способы бережно справляться с переживаниями: прогулка, отдых, дневник, разговор с близким человеком или переключение внимания.</p></article>
+<article class="card photo-card"><img class="photo" src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85" alt="Люди поддерживают друг друга"><h3 data-edit>Эмпатия</h3><p data-edit>Эмпатия помогает учитывать чувства другого человека. Она не означает полного согласия, но позволяет слушать внимательнее и проявлять уважение.</p></article>
+</div>
+<h2 class="section-title" data-edit>Полезные статьи</h2>
+<div class="article-list">
+<a class="article-link" href="https://www.apa.org/topics/emotions" target="_blank" rel="noopener">Understanding emotions — American Psychological Association<small>Материалы о природе эмоций и их роли в жизни.</small></a>
+<a class="article-link" href="https://www.helpguide.org/mental-health/wellbeing/emotional-intelligence-eq" target="_blank" rel="noopener">Emotional Intelligence — HelpGuide<small>Практическое введение в эмоциональный интеллект.</small></a>
+<a class="article-link" href="https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/" target="_blank" rel="noopener">Mental wellbeing tips — NHS<small>Рекомендации по поддержанию психологического благополучия.</small></a>
+<a class="article-link" href="https://www.mind.org.uk/information-support/tips-for-everyday-living/stress/" target="_blank" rel="noopener">Stress — Mind<small>Информация о стрессе и способах справляться с ним.</small></a>
+</div>
+<h2 class="section-title" data-edit>Небольшая практика</h2><article class="card"><p data-edit>В конце дня попробуй ответить на три вопроса: «Что я сегодня чувствовал(а)?», «Что повлияло на моё настроение?» и «Что помогло мне позаботиться о себе?». Такая привычка помогает лучше замечать собственные потребности и эмоциональные реакции.</p></article>
+<p class="quote" data-edit>«Понимать свои эмоции — не значит всегда ими управлять. Это значит относиться к себе внимательнее».</p>
+</main><footer></footer><script>
+const editBtn=document.getElementById('editBtn'),saveBtn=document.getElementById('saveBtn'),resetBtn=document.getElementById('resetBtn');
+const editable=[...document.querySelectorAll('[data-edit]')],pageKey='site-edit-'+location.pathname.split('/').pop();
+const defaults=editable.map(el=>el.innerHTML);
+try{const saved=localStorage.getItem(pageKey);if(saved)JSON.parse(saved).forEach((v,i)=>{if(editable[i])editable[i].innerHTML=v})}catch(e){}
+editBtn.addEventListener('click',()=>{const on=editBtn.dataset.on!=='1';editBtn.dataset.on=on?'1':'0';editBtn.textContent=on?'Завершить редактирование':'Редактировать страницу';editable.forEach(el=>el.contentEditable=on?'true':'false');saveBtn.hidden=!on;resetBtn.hidden=!on});
+saveBtn.addEventListener('click',()=>{localStorage.setItem(pageKey,JSON.stringify(editable.map(el=>el.innerHTML)));saveBtn.textContent='Сохранено ✓';setTimeout(()=>saveBtn.textContent='Сохранить',1200)});
+resetBtn.addEventListener('click',()=>{if(confirm('Вернуть исходный текст этой страницы?')){editable.forEach((el,i)=>el.innerHTML=defaults[i]);localStorage.removeItem(pageKey)}});
+</script></body></html>

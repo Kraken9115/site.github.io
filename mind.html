@@ -1,0 +1,30 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Психология</title><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="brand"><span style="color:#d99ab3">✿</span></div><nav><a href="index.html" class="">Обо мне</a><a href="mind.html" class="active">Психология</a><a href="emotions.html" class="">Эмоции</a></nav></header>
+<main><div class="toolbar"><button id="editBtn">Редактировать страницу</button><button id="saveBtn" class="secondary" hidden>Сохранить</button><button id="resetBtn" class="secondary" hidden>Сбросить</button></div><p class="edit-note"></p>
+
+<section class="hero"><div class="eyebrow" data-edit>Страница 02 · основы</div><h1 data-edit>Психология человека</h1>
+<p class="lead" data-edit>Психология — наука о психике и поведении. Она изучает, как человек воспринимает мир, запоминает информацию, мыслит, переживает эмоции и взаимодействует с другими людьми.</p></section>
+<h2 class="section-title" data-edit>Основные направления изучения</h2>
+<div class="grid">
+<article class="card photo-card"><img class="photo" src="https://images.unsplash.com/photo-1455390582262-044cceed5b0?auto=format&fit=crop&w=1000&q=85" onerror="this.src='https://images.unsplash.com/photo-1455390582262-044cceed5b0?auto=format&fit=crop&w=1000&q=85'" alt="Записи и обучение"><h3 data-edit>Память и обучение</h3><p data-edit>Память позволяет кодировать, хранить и воспроизводить информацию. На неё влияют внимание, повторение, сон и эмоциональная значимость материала.</p></article>
+<article class="card photo-card"><img class="photo" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=85" alt="Человек работает с информацией"><h3 data-edit>Внимание и мышление</h3><p data-edit>Внимание помогает выделять важную информацию, а мышление — устанавливать связи, сравнивать факты и находить решения.</p></article>
+<article class="card photo-card"><img class="photo" src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1000&q=85" alt="Планирование и заметки"><h3 data-edit>Личность и мотивация</h3><p data-edit>Личность включает индивидуальные особенности, ценности, установки и мотивы. Мотивация помогает объяснить, почему человек выбирает определённые цели и действия.</p></article>
+<article class="card photo-card"><img class="photo" src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=85" alt="Люди общаются"><h3 data-edit>Общение и социальная психология</h3><p data-edit>Общение помогает обмениваться информацией, выражать отношение и выстраивать отношения. Социальная психология изучает влияние группы и общества на человека.</p></article>
+</div>
+<h2 class="section-title" data-edit>Статьи и материалы для чтения</h2>
+<div class="article-list">
+<a class="article-link" href="https://www.apa.org/topics/memory" target="_blank" rel="noopener">Память — материалы Американской психологической ассоциации (APA)<small>Обзор того, как работает память и что влияет на запоминание.</small></a>
+<a class="article-link" href="https://www.apa.org/topics/learning" target="_blank" rel="noopener">Обучение и психология обучения — APA<small>О процессе обучения и психологических факторах, которые на него влияют.</small></a>
+<a class="article-link" href="https://www.britannica.com/science/attention" target="_blank" rel="noopener">Attention — Encyclopaedia Britannica<small>Вводная статья о внимании как познавательном процессе.</small></a>
+<a class="article-link" href="https://www.simplypsychology.org/social-psychology.html" target="_blank" rel="noopener">Social Psychology — Simply Psychology<small>Объяснение того, как социальная среда влияет на мысли и поведение.</small></a>
+</div>
+<p class="quote" data-edit>«Психология помогает не навешивать ярлыки, а внимательнее исследовать причины поведения».</p>
+</main><footer></footer><script>
+const editBtn=document.getElementById('editBtn'),saveBtn=document.getElementById('saveBtn'),resetBtn=document.getElementById('resetBtn');
+const editable=[...document.querySelectorAll('[data-edit]')],pageKey='site-edit-'+location.pathname.split('/').pop();
+const defaults=editable.map(el=>el.innerHTML);
+try{const saved=localStorage.getItem(pageKey);if(saved)JSON.parse(saved).forEach((v,i)=>{if(editable[i])editable[i].innerHTML=v})}catch(e){}
+editBtn.addEventListener('click',()=>{const on=editBtn.dataset.on!=='1';editBtn.dataset.on=on?'1':'0';editBtn.textContent=on?'Завершить редактирование':'Редактировать страницу';editable.forEach(el=>el.contentEditable=on?'true':'false');saveBtn.hidden=!on;resetBtn.hidden=!on});
+saveBtn.addEventListener('click',()=>{localStorage.setItem(pageKey,JSON.stringify(editable.map(el=>el.innerHTML)));saveBtn.textContent='Сохранено ✓';setTimeout(()=>saveBtn.textContent='Сохранить',1200)});
+resetBtn.addEventListener('click',()=>{if(confirm('Вернуть исходный текст этой страницы?')){editable.forEach((el,i)=>el.innerHTML=defaults[i]);localStorage.removeItem(pageKey)}});
+</script></body></html>

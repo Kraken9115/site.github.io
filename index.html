@@ -1,0 +1,30 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Обо мне</title><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="brand"> <span style="color:#d99ab3">✿</span></div><nav><a href="index.html" class="active">Обо мне</a><a href="mind.html" class="">Психология</a><a href="emotions.html" class="">Эмоции</a></nav></header>
+<main><div class="toolbar"><button id="editBtn">Редактировать страницу</button><button id="saveBtn" class="secondary" hidden>Сохранить</button><button id="resetBtn" class="secondary" hidden>Сбросить</button></div><p class="edit-note"></p>
+
+<section class="hero"><div class="eyebrow" data-edit>Знакомство</div><h1 data-edit>Немного обо мне</h1>
+<p class="lead" data-edit>Я учусь психологии и интересуюсь тем, как устроен внутренний мир человека: почему мы думаем, чувствуем и поступаем именно так. Мне нравится узнавать новое, разбираться в технологиях, слушать музыку и находить интересные идеи.</p>
+<div class="pills" data-edit><span>Психология</span><span>Музыка</span><span>Технологии</span><span>Саморазвитие</span></div></section>
+<div class="grid">
+<article class="card"><h3 data-edit>Мои интересы</h3><p data-edit>Особое место занимает психология — изучение личности, эмоций, памяти, внимания и поведения. Мне интересно не просто запоминать теорию, а понимать, как она проявляется в реальной жизни.</p></article>
+<article class="card"><h3 data-edit>Что вдохновляет</h3><p data-edit>Музыка помогает выразить настроение и переключиться. Ещё мне интересны компьютеры, техника и возможность самостоятельно создавать и настраивать что-то новое.</p></article>
+<article class="card"><h3 data-edit>Моё отношение к учёбе</h3><p data-edit>Я считаю, что знания становятся полезными, когда начинаешь применять их на практике. Поэтому стараюсь задавать вопросы, анализировать информацию и формировать собственное мнение.</p></article>
+<article class="card"><h3 data-edit>Мои цели</h3><p data-edit>Хочу лучше понимать людей, развивать навыки общения и постепенно становиться грамотным специалистом в области психологии.</p></article>
+</div>
+<h2 class="section-title" data-edit>Где я учусь</h2>
+<article class="card"><h3 data-edit>Белорусский государственный педагогический университет имени Максима Танка</h3>
+<p data-edit>Главный корпус университета находится в Минске по адресу: улица Советская, 18. Нажми на метку на карте или на ссылку ниже, чтобы перейти на официальный сайт БГПУ.</p>
+<div class="map-wrap" style="margin-top:16px">
+<iframe title="Карта: БГПУ, Минск" src="https://www.openstreetmap.org/export/embed.html?bbox=27.5430%2C53.8950%2C27.5720%2C53.9120&layer=mapnik&marker=53.9037%2C27.5576" loading="lazy"></iframe>
+<div class="map-caption"><strong>🎓 БГПУ имени Максима Танка</strong><br><span>Минск, ул. Советская, 18</span><br><a href="https://bspu.by/" target="_blank" rel="noopener">Перейти на официальный сайт БГПУ ↗</a> · <a href="https://www.openstreetmap.org/?mlat=53.9037&mlon=27.5576#map=17/53.9037/27.5576" target="_blank" rel="noopener">Открыть карту ↗</a></div>
+</div></article>
+<p class="quote" data-edit>«Каждый новый день — возможность узнать о мире и о себе немного больше».</p>
+</main><footer></footer><script>
+const editBtn=document.getElementById('editBtn'),saveBtn=document.getElementById('saveBtn'),resetBtn=document.getElementById('resetBtn');
+const editable=[...document.querySelectorAll('[data-edit]')],pageKey='site-edit-'+location.pathname.split('/').pop();
+const defaults=editable.map(el=>el.innerHTML);
+try{const saved=localStorage.getItem(pageKey);if(saved)JSON.parse(saved).forEach((v,i)=>{if(editable[i])editable[i].innerHTML=v})}catch(e){}
+editBtn.addEventListener('click',()=>{const on=editBtn.dataset.on!=='1';editBtn.dataset.on=on?'1':'0';editBtn.textContent=on?'Завершить редактирование':'Редактировать страницу';editable.forEach(el=>el.contentEditable=on?'true':'false');saveBtn.hidden=!on;resetBtn.hidden=!on});
+saveBtn.addEventListener('click',()=>{localStorage.setItem(pageKey,JSON.stringify(editable.map(el=>el.innerHTML)));saveBtn.textContent='Сохранено ✓';setTimeout(()=>saveBtn.textContent='Сохранить',1200)});
+resetBtn.addEventListener('click',()=>{if(confirm('Вернуть исходный текст этой страницы?')){editable.forEach((el,i)=>el.innerHTML=defaults[i]);localStorage.removeItem(pageKey)}});
+</script></body></html>
